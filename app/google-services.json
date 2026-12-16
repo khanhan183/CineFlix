@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "900329107099",
+    "project_id": "cineflix-db220",
+    "storage_bucket": "cineflix-db220.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:900329107099:android:60e262c8f8daee6500a03e",
+        "android_client_info": {
+          "package_name": "com.example.cineflix"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwTk0PdC8SOErfW8brfB3_xLlpOFi8AXA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

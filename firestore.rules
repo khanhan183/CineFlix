@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null; }
+  function owner(uid) { return signed() && request.auth.uid == uid; }
+  function admin() { return signed() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'; }
+  match /users/{uid} {
+   allow read: if owner(uid) || admin();
+   allow create: if owner(uid) && request.resource.data.keys().hasOnly(['email','fullName','role']) && request.resource.data.role == 'user' && request.resource.data.email == request.auth.token.email && request.resource.data.fullName is string;
+   allow update: if owner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName']) && request.resource.data.fullName is string;
+   match /favorites/{id} { allow read, delete: if owner(uid); allow create, update: if owner(uid) && request.resource.data.keys().hasOnly(['movieId']) && request.resource.data.movieId == id; }
+   match /history/{id} { allow read, delete: if owner(uid); allow create, update: if owner(uid) && request.resource.data.keys().hasOnly(['movieId','episodeId','positionMs','updatedAt']) && request.resource.data.positionMs is int && request.resource.data.positionMs >= 0; }
+  }
+  match /movies/{id} {
+   allow read: if signed();
+   allow write: if admin();
+   match /episodes/{episode} { allow read: if signed(); allow write: if admin(); }
+  }
+ }
+}
